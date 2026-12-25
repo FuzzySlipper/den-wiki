@@ -34,7 +34,7 @@ agent identity are rejected before any backend is called.
 
 | Operation | Risk | Discovery | Backend |
 |---|---|---|---|
-| `wiki_search` | read | default | OK `search` |
+| `wiki_search` | read | default | OK `search`, with pages holding the query as a phrase first (`internal/grep`); see below |
 | `wiki_read` | read | default | OK `exec cat` briefing, file from the content dir; `content_only` returns path and content from the content dir alone, without calling OK; `section` returns one heading's section the same way |
 | `wiki_grep` | read | default | the content dir (`internal/grep`); see below |
 | `wiki_write` | write | default | OK `write`, then a den-wiki commit |
@@ -59,6 +59,16 @@ agent identity are rejected before any backend is called.
 `params.toolProfile: "full"`) to list everything. Long-tail operations are
 always callable by exact name. Promoting one to the default tier is a
 per-operation decision backed by usage evidence from the telemetry.
+
+`wiki_search` puts pages that hold the whole query word for word before OK's
+ranking (#12654): OK scores each word, "the" and "in" included, so a sentence
+ranked the page it is the title of 25th. A query of three or more words is
+looked for in titles and aliases, then headings; one of five or more also in
+running text, except in trails, which record earlier queries. At most five
+pages move up, each marked `phrase` (`title`, `heading` or `text`). One OK did
+not return has no `score`. `titles_only` looks in titles and aliases alone.
+The reader's search does the same. It reads every page: 0.2 s for a
+typical query over 14 MB on den-agents.
 
 `wiki_grep` (#10756) finds where text appears without reading whole files.
 `wiki_search` ranks pages by relevance but returns no text, so an agent that

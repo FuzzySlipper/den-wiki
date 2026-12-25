@@ -17,7 +17,7 @@ func TestReaderBackend(t *testing.T) {
 		"search": `{"results":[{"kind":"page","path":"wiki/agent-memory.md","title":"Agent memory","snippet":"memory"},
 			{"kind":"page","docName":"trails/run","title":"trails/run"},{"kind":"folder","path":"wiki/ai"},{"kind":"page","path":"wiki/index.md"}]}`,
 	}}
-	b := NewReaderBackend(ok)
+	b := NewReaderBackend(ok, t.TempDir())
 	br, err := b.Briefing(context.Background(), "wiki/agent-memory.md")
 	if err != nil {
 		t.Fatal(err)

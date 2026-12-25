@@ -1,5 +1,5 @@
 {
-  "revision": "catalog-627d65ad455c",
+  "revision": "catalog-e3afbe8cdb76",
   "operations": [
     {
       "name": "job_abandon",
@@ -937,7 +937,7 @@
     },
     {
       "name": "wiki_search",
-      "description": "Ranked search over titles, paths and page bodies. Search before writing: one concept, one page.",
+      "description": "Ranked search over titles, paths and page bodies. Pages holding a query of three or more words as a phrase come first, marked with where (phrase). Search before writing: one concept, one page.",
       "risk": "read",
       "tier": "default",
       "backend": "openknowledge",

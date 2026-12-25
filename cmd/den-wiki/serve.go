@@ -91,7 +91,7 @@ func serve(ctx context.Context, cfg config.Server, logger *slog.Logger, ready ch
 	if cfg.ContentDir != "" && !cfg.Reader.Disabled {
 		rc := reader.Config{ContentDir: cfg.ContentDir, SiteTitle: cfg.Reader.SiteTitle, EditURL: cfg.Reader.EditURL, Logger: logger}
 		if deps.Wiki != nil {
-			rc.Backend = facade.NewReaderBackend(deps.Wiki)
+			rc.Backend = facade.NewReaderBackend(deps.Wiki, cfg.ContentDir)
 		}
 		rd, err := reader.New(rc)
 		if err != nil {

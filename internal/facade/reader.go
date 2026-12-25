@@ -12,9 +12,9 @@ import (
 const readerIdentity = "reader"
 
 // NewReaderBackend gives the reader OK's backlinks, history and search, with
-// the same noise filtered as the wiki tools.
-func NewReaderBackend(ok WikiBackend) reader.Backend {
-	return readerBackend{w: &wiki{ok: ok}}
+// the same noise filtered and the same search order as the wiki tools.
+func NewReaderBackend(ok WikiBackend, contentDir string) reader.Backend {
+	return readerBackend{w: &wiki{ok: ok, dir: contentDir}}
 }
 
 type readerBackend struct{ w *wiki }
@@ -53,7 +53,7 @@ func (b readerBackend) Briefing(ctx context.Context, rel string) (reader.Briefin
 }
 
 func (b readerBackend) Search(ctx context.Context, query string, limit int) ([]reader.Hit, error) {
-	res, err := b.w.call(ctx, readerIdentity, "search", map[string]any{"query": query, "limit": limit})
+	res, err := b.w.search(ctx, readerIdentity, map[string]any{"query": query, "limit": limit})
 	if err != nil {
 		return nil, err
 	}

@@ -46,7 +46,7 @@ opened from the header.
 | `/topic/<name>`, `/unsorted` | A topic's description, its overview page if it has one, subtopics and pages, each with its first paragraph |
 | `/wiki/<page>`, `/sources/<path>`, `/trails/<slug>` | A content file: the path without `.md` (`.md` URLs redirect there) |
 | `/wiki/<doc>.assets/<file>` and the like | A file a page shows, from the content dir: only the types `wiki_attach` accepts, with the media store's sandboxing CSP |
-| `/search?q=` | OK search, wiki pages first |
+| `/search?q=` | The same search as `wiki_search`, wiki pages first |
 | `/static/` | The reader's CSS and JavaScript, embedded in the binary |
 
 ## Rendering
@@ -81,7 +81,8 @@ that use them.
 - **Backlinks and history** come from OK's `exec cat` briefing, the same one
   `wiki_read` uses, under the OK session `reader`. They are cached for a
   minute per page.
-- **Search** is OK `search`.
+- **Search** is OK `search`, with pages that hold the query as a phrase first
+  ([facade.md](facade.md)).
 
 If OK is down or not configured, pages still render. The backlinks, history
 and search panels then say they are unavailable.

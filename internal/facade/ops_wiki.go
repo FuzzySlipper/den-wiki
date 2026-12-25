@@ -529,7 +529,7 @@ func wikiOps(d Deps) []*registry.Operation {
 		}),
 		registry.New(registry.Operation{
 			Name: "wiki_search", Risk: registry.RiskRead, Tier: registry.TierDefault, Backend: backend,
-			Description: "Ranked search over titles, paths and page bodies. Search before writing: one concept, one page.",
+			Description: "Ranked search over titles, paths and page bodies. Pages holding a query of three or more words as a phrase come first, marked with where (phrase). Search before writing: one concept, one page.",
 			Examples:    []registry.Example{{Description: "Find pages about agent memory", Arguments: map[string]any{"query": "agent memory", "limit": 10}}},
 		}, func(ctx context.Context, c *registry.Call, a wikiSearchArgs) (any, error) {
 			if err := w.ready(); err != nil {
@@ -542,7 +542,7 @@ func wikiOps(d Deps) []*registry.Operation {
 			if a.Limit > 0 {
 				args["limit"] = a.Limit
 			}
-			res, err := w.call(ctx, c.Agent, "search", args)
+			res, err := w.search(ctx, c.Agent, args)
 			if err != nil {
 				return nil, err
 			}

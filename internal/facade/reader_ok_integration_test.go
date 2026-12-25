@@ -25,7 +25,7 @@ func TestReaderWithOpenKnowledge(t *testing.T) {
 	rd, err := reader.New(reader.Config{
 		ContentDir: stack.ContentDir,
 		EditURL:    "https://edit.example",
-		Backend:    NewReaderBackend(NewOKWiki(okclient.New(stack.MCP, 30*time.Second))),
+		Backend:    NewReaderBackend(NewOKWiki(okclient.New(stack.MCP, 30*time.Second)), stack.ContentDir),
 	})
 	if err != nil {
 		t.Fatal(err)
