@@ -99,8 +99,10 @@ func NewServer(d Deps, reg *registry.Registry) http.Handler {
 	mux := http.NewServeMux()
 	mux.Handle("/mcp", NewMCP(reg, d.Reads, d.Logger, d.Clock, version))
 	ledger.NewHandler(d.Ledger).RegisterRoutes(mux)
+	var mediaProbe *media.Probe
 	if d.Media != nil {
 		mux.Handle(media.URLPrefix, d.Media.Handler())
+		mediaProbe = media.NewProbe(d.Media.Dir)
 	}
 	if d.ContentDir != "" {
 		h := exportHandler(d.ContentDir)
@@ -127,6 +129,13 @@ func NewServer(d Deps, reg *registry.Registry) http.Handler {
 				checks["openknowledge"] = "unavailable: " + err.Error()
 			} else {
 				checks["openknowledge"] = "ok"
+			}
+		}
+		if mediaProbe != nil {
+			// Without the store films and uploads fail; pages still work.
+			checks["media"] = "ok"
+			if err := mediaProbe.Check(r.Context()); err != nil {
+				checks["media"] = "unavailable: " + err.Error()
 			}
 		}
 		writeJSON(w, status, map[string]any{"status": map[bool]string{true: "ok", false: "degraded"}[status == http.StatusOK], "checks": checks, "commit": version})

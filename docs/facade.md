@@ -7,7 +7,8 @@
 - `/v1/jobs`: the research ledger's HTTP API ([ledger.md](ledger.md));
 - `/v1/export` and `/v1/export/asset`: one wiki page rendered for sharing,
   and its images ([Sharing a page](#sharing-a-page));
-- `/healthz` (ledger and OpenKnowledge checks) and `/version` (commit and
+- `/healthz` (ledger, OpenKnowledge and media store checks; only the ledger's
+  failure makes the service `degraded`) and `/version` (commit and
   catalog revision);
 - every other path: the read-only reader ([reader.md](reader.md)), when
   `content_dir` is set.

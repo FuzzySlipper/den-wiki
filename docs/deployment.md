@@ -116,7 +116,9 @@ which is a mount point too. That folder belongs to the host's root, so
 | CT 108 | `pct set 108 -mp0 /mnt/den-wiki-media,mp=/srv/den-wiki-media,backup=0` |
 
 **Every film answers 404 and every upload says "permission denied"**, while
-pictures work and `den-wiki health` says ok: the host has not mounted the NAS.
+pictures work and `den-wiki health` reports `media` as unavailable: the host has
+not mounted the NAS. ("Does not answer" there means it is mounted but the NAS
+is down.)
 The host tries once at boot and gives up after 90 seconds, and after a power
 cut the NAS can take minutes longer than the host to come up (2026-12-21,
 #12643). In the container `findmnt /srv/den-wiki-media` then shows only the
@@ -140,7 +142,8 @@ no page uses is a manual step.
 
 den-agents and den-k8 have `~/.local/bin/den-wiki` and
 `~/.config/den-wiki/cli.yml` (`endpoint: https://wiki.dragonden.stream/mcp`,
-`agent:` the host name). `den-wiki health` checks the service and OK;
+`agent:` the host name). `den-wiki health` checks the service, OK and the media
+store;
 `den-wiki help` lists operations.
 
 ## Deploy or update
