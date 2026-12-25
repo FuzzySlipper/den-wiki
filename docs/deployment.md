@@ -112,18 +112,20 @@ which is a mount point too. That folder belongs to the host's root, so
 | Layer | Setting |
 |---|---|
 | den-nas | `/mnt/storage/den-wiki-media`, owned `100999:100991` (`denwiki`, 999:991 in the unprivileged CT, shifted by the default 100000 ID map). It is inside the existing `/mnt/storage` export to the LAN (`rw,root_squash`, AUTH_SYS) |
-| den-prox-mini | `/etc/fstab`: `192.168.1.9:/mnt/storage/den-wiki-media /mnt/den-wiki-media nfs vers=3,hard,_netdev 0 0` |
+| den-prox-mini | `/etc/fstab`: `192.168.1.9:/mnt/storage/den-wiki-media /mnt/den-wiki-media nfs vers=3,hard,bg,_netdev 0 0`. `bg` keeps it trying until the NAS answers, without holding up the boot |
 | CT 108 | `pct set 108 -mp0 /mnt/den-wiki-media,mp=/srv/den-wiki-media,backup=0` |
 
 **Every film answers 404 and every upload says "permission denied"**, while
 pictures work and `den-wiki health` reports `media` as unavailable: the host has
 not mounted the NAS. ("Does not answer" there means it is mounted but the NAS
 is down.)
-The host tries once at boot and gives up after 90 seconds, and after a power
-cut the NAS can take minutes longer than the host to come up (2026-12-21,
-#12643). In the container `findmnt /srv/den-wiki-media` then shows only the
-host's `rpool`, owned by `nobody`, and no `nfs` line. Once the NAS is up, on
-den-prox-mini:
+After a power cut the NAS can take minutes longer than the host to come up.
+The host then keeps trying, and films come back by themselves once the NAS is
+there. (Without `bg` it gave up after 90 seconds, and films were gone for
+three days: 2026-12-21, #12643. `bg` has not been through such a boot yet.)
+In the container `findmnt /srv/den-wiki-media` then shows only the
+host's `rpool`, owned by `nobody`, and no `nfs` line. If it stays that way
+with the NAS up, on den-prox-mini:
 
 ```bash
 mount /mnt/den-wiki-media
